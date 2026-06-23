@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main class="container">
+    <div class="row">
+        <section class="col-md-4 offset-md-4 mt-5"> <!-- Se centra con offset-md-4 -->
+            <form action="/signin/" method="post" class="card card-body">
+
+            <h1 class="text-center">Sign in</h1>
+
+            {{ error }}
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="username">Username:</label>
+                <input type="text" name="username" class="form-control" placeholder="Write your Username" id="username"/>
+            </div>
+
+            <div class="mb-3">
+                <label for="password">Password:</label>
+                <input type="password" name="password" class="form-control" placeholder="Write your Password" id="password"/>
+            </div>
+
+                <button class="btn btn-primary">
+                    Sign in
+                </button>
+            </form>
+        </section>
+    </div>
+</main>
+
+{% endblock %}
